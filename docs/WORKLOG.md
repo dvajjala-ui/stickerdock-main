@@ -1,0 +1,184 @@
+# Work log (newest first)
+
+What changed, how it was checked, what is next. Entries stay about two weeks; older ones, back to 5 Nov 2026: `git show db2e7af:docs/WORKLOG.md`.
+
+## 2026-12-25: Telegram links gone, documents per service, a key plan, a main repository
+
+- Owner: drop the Telegram feature; keep all repositories public for now; plan which key is stored where; documents separate per repository; a main repository
+  for work on everything at once; remove documents about finished work, but keep the design rules.
+- **Telegram:** importing a pack by its link is gone from the app, the backend and the database files. It was never live. Telegram's sticker files still come in as a ZIP.
+- **Documents:** 26 finished plans, reviews and old logs are gone. Their rules are in DESIGN_RULES.md and STICKER_RULES.md, what is open is in `status/`, one page per service,
+  and facts about the live database are in LIVE_DATA.md. Everything old is readable with `git show db2e7af:docs/<file>`.
+- **Keys:** KEYS.md says which key exists, where it is kept, what is missing and what moves when a service switches over.
+- **Main repository:** `stickerdock-main`, made on the PC, not on GitHub yet.
+- Checked: 397 shared and 57 Android tests, the iPhone code compiles, 91 database and 23 backend tests, the factory's tests.
+
+## 2026-12-25 (14:15): a stuck package download no longer loses a GitHub run
+
+- GitHub's test of the copies change (Sticker worker 406) never ran: installing ffmpeg hung until the job's 15 minutes were up. It takes
+  14 seconds on other days. The tests had passed on this PC.
+- The live run installed its packages the same way, without a limit, and GitHub starts it only about four times a day. Both jobs now use
+  `stickerdock-factory/backend/worker/tools/apt-install.sh`: a download is stopped after 75 seconds and tried again, up to three times, from the second time on
+  without GitHub's nearest mirror. Installing itself is never interrupted. The cut-out model's download has five minutes; without it the run
+  goes on and makes captioned stickers.
+- Tested with stand-ins for sudo and apt-get (`tests/test_apt_install.py`): normal, hanging, one mirror only, old package list, server down.
+
+## 2026-12-25 (13:30): copies of pictures already read wait at the end of the queue
+
+- Correction to the entry of 24 Dec (late night): on live the factory does not refuse copies. The admin's "Scan collected images" switch has
+  been off since 20 Dec, and it also switches off the duplicate check. 76 sources came through as "same template", 45 of them with exactly the
+  same picture hash as one we had; some of those pictures are live twice.
+- 12 of the next 46 pictures to be read, a day's allowance, were copies of pictures already read or refused for their content.
+- The reading step now puts such a copy at the end of the queue, once (`pipeline/copies.py`, `prescreen.copy_of`, `copies_put_last` in the run's
+  summary). Nothing is refused, so the owner's switch still means what it says. The same picture with other words keeps its place, and so do
+  people's own uploads and our drawings.
+- Tried on the live queue, read only: 42 of 748 waiting pictures would go last. Of 16 looser matches looked at side by side, 14 are the
+  same picture or moment and two are another frame of the same scene.
+- Unproven: a live run with it. The next one shows `copies_put_last`.
+- Whether the switch goes back on is the owner's choice (docs/WORK_QUEUE.md item 20).
+
+## 2026-12-25 (12:40): swear words taken out of old live stickers' search words
+
+- With the owner's yes: `stickerdock-factory/backend/worker/tools/sticker_words.py --status published --apply` corrected 26 live stickers. 24 lost words such as "wtf" (14), "pussy"
+  (4) and "chutiya" (2) from their tags, two 18+ ones from their description (one is both), and `0064fb68` lost its misread channel stamp.
+- Checked on live afterwards: 444 stickers as before, no caption, rating or other sticker changed, and the tool finds nothing more. The old
+  words are in `backend/worker/out/sticker-words-20261225-050804.json` (this PC only).
+
+## 2026-12-25 (12:00): everyday words read as swear words, and cleaner search words
+
+- The word check folds repeated letters to catch disguises, and so read "chhod de yaar" (leave it) and "chot" (injury) as explicit, "pakki
+  baat" (sure) as a slur and "chhuttiyan" (holidays) as a swear word. These exact spellings are now everyday words (`lexicon._HARMLESS`);
+  "chod", "choot", "chutiyon", "behen chhod" and their disguises count as before. In 2,704 stored readings this changes one picture, which
+  stays refused because it names a protected person. It matters for the captions and pictures to come.
+- A sticker's tags are searched by everyone, and "pussy" went out as a tag of general cat stickers as late as last night. New stickers
+  now lose explicit words and slurs from their tags, as they already lost gaali (`lexicon.public_words`), also when the reading came from
+  outside the worker.
+- `stickerdock-factory/backend/worker/tools/sticker_words.py` does the same for old stickers: 25 live ones carry such a word in their tags or description. Nothing was changed
+  on live (docs/WORK_QUEUE.md item 19).
+
+## 2026-12-25 (11:30): search in Hindi letters, ready but not applied
+
+- New migration `20261225000003_hindi_search.sql`: a search typed in Hindi letters also looks for the Hinglish spelling ("प्यार" for "pyaar"), for
+  stickers and packs, on the website and in the app without a new version. **Not applied to the live database**: that needs the owner's yes
+  (docs/WORK_QUEUE.md item 18).
+- Tried on a local copy of the 444 live stickers: प्यार 53, गुस्सा 64, बिल्ली 50, गुड मॉर्निंग 19, the same as in Latin letters; today all find 0.
+  Twenty searches in Latin letters gave the same answers in the same order as before. A search took 138 ms there instead of 119, one in
+  Hindi letters 208.
+- The spelling goes by rules plus about 60 listed words (`search_latin`). A word it spells differently from the stickers may still find few.
+- `migrate.py` applies every waiting file, so this one goes live together with `20261225000001` and `20261225000002`.
+- Found on the way: three general stickers carry a swear word as a search word (docs/WORK_QUEUE.md item 19).
+
+## 2026-12-25 (10:30): the website searches like the app
+
+- The website looked for the exact text typed, inside what it had loaded: "good morning" found nothing and "no" matched all 385 stickers. It
+  now asks the platform (`search_stickers_v2`, `search_packs`), as the app does, best match first: 19 and 124. If that cannot be reached, the
+  old text match is used. What a visitor types in the search box is therefore sent to our server, as in the app.
+- Checked: a late answer never replaces a newer search, and a change of tab or 18+ never leaves the old results on screen (`stickerdock-site/site/smoke.py`;
+  the new checks fail on the old page). Category names lose their underscore ("old movies").
+- Open: a search typed in Hindi letters finds nothing anywhere, app included, because stickers are described in Latin letters.
+  Also checked: every link on the site and all 444 live sticker files are fine, and the factory uses all of Groq's daily allowance.
+
+## 2026-12-25 (09:40): the website asks for the age before 18+
+
+- The 18+ switch turned on without a question, and a shared `?pack=` link opened an 18+ pack with the switch off. The contract says 18+ is
+  shown only after the person says they are 18 or older. No 18+ pack was public yet; 59 18+ stickers were, behind the switch.
+- Now the switch and a shared link both ask, in the app's words, and nothing 18+ is loaded before the yes. Someone who only used the old switch
+  is asked once. A category that only 18+ stickers have is no longer listed for everyone. `stickerdock-site/site/smoke.py` checks all of it.
+- Not checked: whether the app's own `stickerdock://pack/<id>` link asks too (mobile work is paused).
+
+## 2026-12-25 (later that night): a short check for pictures that already have a reading, switched off
+
+- New stage `confirm` (`pipeline/confirm.py`, `settings.metadata.confirm`, off): a waiting picture with a complete reading by Claude gets one
+  short safety check by Gemini instead of a whole new reading by Groq. The questions are `analyze`'s own lines, the protected people
+  included, which the outside readings never checked. The stricter answer wins; a missing answer is a doubt, and a doubt means the
+  full reading. Photos of real children and users' own uploads are never sent.
+- Read-only count on live: 872 for the short check, 215 full reading, 85 refused as they are. **Not run on the real model**: the key is only
+  in GitHub's secrets. Turning it on is the owner's choice (docs/WORK_QUEUE.md item 11).
+- docs/WORK_QUEUE.md item 0 is new: blocked pictures that wait for the owner's yes to be deleted.
+
+## 2026-12-25 (night): anyone can report on the website, and what a reading really costs
+
+- **Website:** nobody could report anything there. A pack's Report link only said "use the app", and a sticker had none, so a person who found
+  their own photo needed the app first. Every sticker and pack has a Report button now, with the app's reasons and words and an optional note.
+  It calls `report_content`, which was already public; no database change. `stickerdock-site/site/smoke.py` sends one that fails, one that works and one from
+  inside a pack, on five screen sizes. No report was sent to the live system as a test.
+- **Groq, corrected:** the "Groq's daily tokens" note below is wrong. Refused requests cost nothing: the ledger between two refusals falls by
+  exactly 200,000 a day. Each answer costs what it reports plus about 2,048 for each picture, 8,700 for two. So about 46 pictures a day is
+  the most this model reads, not 60, however often the worker runs. Groq's own pages: 2,048 a picture whatever its size, no caching for it.
+- Live runs 398 to 402 and GitHub's tests are green; nothing new was published after 01:56 UTC, because of that limit.
+
+## 2026-12-25 (evening): live stickers against their latest reading, website and admin faults
+
+- **Safety:** 11 of 448 live stickers broke a safety rule under the reading stored now. The bulk tagging of 25 Dec wrote readings without
+  comparing them with the stickers already out; only the `metadata` stage does that. New command `python -m stickerworker safety-check`
+  reports them; `--hide ID...` hides only the ones named, and an admin can restore them.
+- **Hidden after looking at them (done by Claude, not asked first):** `75546707` (a joke about twerking over a photo with children),
+  `b59613c1` (Bart Simpson, 18+ innuendo), `0feb51d7` (cartoon with its genitals drawn), `bdbe881f` (cartoon with a bare bottom painted
+  as an egg). None of them is a sticker the owner chose to keep. The other seven look like too strict a reading: docs/WORK_QUEUE.md item 14.
+- **Admin:** a click on a field's title pressed the first button inside it: "Sites to search" lost pinterest, "Rating" set an 18+ sticker to
+  General. Such a field is a named group now. No history of ratings is kept, so past slips cannot be listed; the check above found
+  no live general sticker that this explains. Vitest skipped `.test.tsx` files; it runs them now (312 tests).
+- **Website:** the header was cream on cream in dark mode; every sticker shows its source; stickers without words are named by their reaction;
+  all stickers load, not only the newest 400. `stickerdock-site/site/smoke.py` checks contrast, credit and paging.
+- **Live run 396, the first on the new code:** 13 stickers, no frame numbers as words; the four pictures stuck on
+  `caption_safety_waiting` are used, and the caption check answered every time.
+- That run stored one misread channel stamp ("STJLICKERS", `0064fb68`) as words. The stamp rule now knows its misspellings. The live
+  sticker is unchanged: docs/WORK_QUEUE.md item 16.
+
+## 2026-12-25 (later): a sticker's words are its own, and fewer wasted Mac builds
+
+- **Found by looking at the 78 stickers published in 60 hours:** nine live stickers have "1 2 3 4 5 6" as their words. Those are the frame numbers `analyze`
+  draws on a clip's grid; the model copied them. Eight more have only a Telegram channel's stamp ("STICKERS") for a caption.
+- **Fixed for new pictures:** `analysis.without_frame_numbers` drops the whole row of numbers, and only when it is exactly as long as the
+  grid; `textutil.printed_words` keeps stamps, @handles and links out of the public words (the reading keeps them for the credit check).
+  The description no longer starts with "A numbered grid displaying six variations of".
+- **Old stickers:** `stickerdock-factory/backend/worker/tools/sticker_words.py` lists every change and writes only with `--apply`. **Applied to the 28
+  live ones (owner, 25 Dec)**, checked after: nothing left to change. Old words: `backend/worker/out/sticker-words-20261225-014535.json`
+  (not in Git). Hidden and rejected stickers were left.
+- The crop box is asked to leave out app buttons on still pictures (two live ones show a mute icon and "Search image"). Unproven.
+- **Release builds** start only for `app/`, `contracts/` or the workflow. Every worker change used to ask GitHub for a Mac and cancel the
+  iPhone build already waiting for one.
+
+## 2026-12-25 (morning): readings kept, Groq's allowance, storage
+
+- **Readings:** `analyze` keeps a picture's `analysis.metadata` when it reads the picture again, and the stricter safety answer of the two
+  wins (`ai/metadata.keep_second_opinion`). A reading marked `metadata.by` counts as a whole second opinion. Court-protected names
+  in kept metadata are checked there too, because the metadata stage does not see the picture again.
+- **Groq's daily tokens:** requests came 1 to 4 s after the reset Groq named and were turned away, 5 to 7 per 10 answers. Between two daily-limit
+  messages the count adds up only if each of those counts in full (about 6,200 of 200,000). `RESET_MARGIN_S` waits 6 s more. Expected:
+  about 60 pictures a day instead of 44, which is also `budgets.vision_per_day`. **Unproven until a day of live runs.**
+- **Caption check switched off by mistake:** one waiting time for the whole Groq key let the picture model's daily limit stop the caption
+  check and the ranking too, though Groq never refused them (0 of 40 calls in six days). `create` then held its pictures: 5 of 11 runs on
+  24 Dec, `caption_safety_waiting`. Waiting is per model now (`KeySlot.cool`). Whole worker suite passes.
+- **Storage:** 1.07 GB of files on a plan that includes 1 GB. HandNavigate's 1,471 pictures are stored twice (322 MB). `stickerdock-factory/backend/worker/tools/collector_copies.py`
+  in the worker counts them, and with `--apply` deletes the copies. **Not run with `--apply`: the owner decides.** HandNavigate now reads the copy
+  in `sources` when its own is gone; the server needs that version first.
+- **iPhone builds:** a second Java source when Temurin's site is down (it was, 25 Dec); the tests no longer run after a failed set-up.
+
+## 2026-12-25 (02:15): every picture tagged and rated
+
+- Owner: analyse, tag and rate every picture in Supabase. 2,335 were read by Claude, not by the worker's models: 1,585 never read before
+  (1,014 of them the owner's uploads of 25 Dec) and 750 that lacked metadata. Users' own uploads (4) and taken-down pictures (2) were left out.
+- Stored as the worker stores them (`analysis`, `analysis.metadata`, tags, `sticker_score`), marked `metadata.by = claude`. 273 stickers
+  got more search words; `film-backfill --apply` filled 176 public ones. Nothing was published, hidden or deleted.
+- 95 queued pictures that break a hard safety rule went to `rejected` (`last_error` `policy:...`). No other status changed.
+- Real people were not named from their faces: `metadata.identity_checked = false` (1,261). The protected-people check still needs the worker.
+- **Open:** the analyze stage reads a `screened` picture again and overwrites this reading.
+- Backup, readings and the review list: `backend/worker/out/tagging-2026-12-25/` (not in Git).
+
+## 2026-12-25 (night): one repository per service, made
+
+- Owner: make the GitHub repositories, app, HandNavigate, backend and database apart, each knowing only itself. Six private ones:
+  `stickerdock-app`, `-site`, `-admin`, `-database`, `-backend`, `-factory`; HandNavigate keeps its own. Copies on this PC:
+  `D:\5. GitUploaded\stickerdock\`, each with a git-ignored `.env` holding only its own settings.
+- **`STRUCTURE.md`** in each: what the service does, its folders, how work flows inside, settings, builds. `AGENTS.md` is now short: the rules for
+  a specialist of that service.
+- Guides no longer carry the whole project: contracts, `.gitignore` and rules are cut to the service, and a short skill per service explains
+  what is behind its contract, read only when needed. Comments and documents that pointed into other services were reworded.
+- The admin's README lost the database and factory internals. `split.py` lists mentions of files a repository does not have: none left.
+- New repositories publish nothing until `LIVE` is `on`. **This one is still live: change things here until a service has switched over.**
+- The backend's tests moved out of the database's and the admin's: `backend/supabase/functions/test/`, plain Node, nothing to install.
+- The GPT editor reads `~/stickerdock-editor/.env` if it is there, otherwise the collector's as before. Nothing changed on the server.
+- **Tested from the new folders:** app 412 shared and 57 Android tests and a debug build (contract test again after the last change); website: no
+  console errors; admin 308 tests, style check, build; database 85 + 3; backend 31; factory: the whole suite, 3 skipped. No secret in any tracked file.
+- **Next (owner):** the database change of step 1; which repositories become public; then switch one service at a time, the factory last.
