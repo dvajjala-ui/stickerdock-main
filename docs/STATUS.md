@@ -3,7 +3,7 @@
 What works and what is open stands on one page per service. Only claims backed by a test, a build, or a look at a phone or the live system.
 
 [App](https://github.com/dvajjala-ui/stickerdock-app/blob/main/docs/status/app.md) · [Website](https://github.com/dvajjala-ui/stickerdock-site/blob/main/docs/status/site.md) · [Admin](https://github.com/dvajjala-ui/stickerdock-admin/blob/main/docs/status/admin.md) · [Database](https://github.com/dvajjala-ui/stickerdock-database/blob/main/docs/status/database.md) · [Backend](https://github.com/dvajjala-ui/stickerdock-backend/blob/main/docs/status/backend.md) ·
-[Factory](https://github.com/dvajjala-ui/stickerdock-factory/blob/main/docs/status/factory.md) · [Collector and server](https://github.com/dvajjala-ui/handNavigation/blob/main/docs/status/collector.md)
+[Factory](https://github.com/dvajjala-ui/stickerdock-factory/blob/main/docs/status/factory.md) · [Collector and server](https://github.com/dvajjala-ui/handNavigation/blob/stickerdock-docs/docs/status/collector.md)
 
 What to do next, and what waits for the owner: [WORK_QUEUE.md](WORK_QUEUE.md). Older entries, up to 25 Dec 2026: `git show db2e7af:docs/STATUS.md`.
 

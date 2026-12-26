@@ -48,6 +48,6 @@ Numbers stay the same; finished ones are gone.
     they still become stickers in the end. Switch it back on? Takedowns and the safety rules work either way.
 21. **Decide when to make the six service repositories public.** They still require GitHub access. The main workspace is on GitHub.
 22. The five points under "Fix now" in [KEYS.md](KEYS.md).
-23. 29 files with other people's videos as text and raw notes (`docs/research/app-breakdowns/`, `docs/research/notes/2026-12-09/`). Finished pages exist for both. Delete them?
+23. The mobile video transcript library is owned by `stickerdock-app`. The legacy checkout and raw research notes still hold the original material.
 24. Four uploaded files failed only because they hold a single frame (fixed 25 Dec): `6b1f4880` (a cartoon man) could go back in the queue;
     `a592fce3` and `32e2f843` show a real small child and `269cbba4` is a disturbing medical photo. Put only the first one back?

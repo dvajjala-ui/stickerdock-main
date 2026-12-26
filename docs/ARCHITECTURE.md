@@ -20,7 +20,7 @@ flowchart LR
 ## Who does what
 | Part | Runs on | Its key | Does |
 | --- | --- | --- | --- |
-| [Collector](https://github.com/dvajjala-ui/handNavigation/blob/main/docs/status/collector.md) (HandNavigate) | The owner's Oracle server | Server key, database password | Saves pictures from Pinterest |
+| [Collector](https://github.com/dvajjala-ui/handNavigation/blob/stickerdock-docs/docs/status/collector.md) (HandNavigate) | The owner's Oracle server | Server key, database password | Saves pictures from Pinterest |
 | [Factory](https://github.com/dvajjala-ui/stickerdock-factory/blob/main/backend/worker/README.md) | GitHub, several times a day | Server key | Makes the stickers and packs |
 | [GPT editor](https://github.com/dvajjala-ui/stickerdock-factory/blob/main/docs/GPT_EDITOR.md) | The same Oracle server | Server key, the owner's ChatGPT login | Finds news topics, writes captions, reviews the day's stickers |
 | [Database](https://github.com/dvajjala-ui/stickerdock-database/blob/main/docs/LIVE_DATA.md) | Supabase | | Holds rows and files, and decides who may do what |

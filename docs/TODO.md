@@ -5,9 +5,21 @@ and on the page of each service: [STATUS.md](STATUS.md).
 
 The full text with the owner's own words and every step, up to 25 Dec 2026: `git show db2e7af:docs/TODO.md`.
 
+## Current work by service
+
+- [Mobile app](https://github.com/dvajjala-ui/stickerdock-app/blob/main/docs/NEXT.md)
+- [Storefront](https://github.com/dvajjala-ui/stickerdock-site/blob/main/docs/NEXT.md)
+- [Admin](https://github.com/dvajjala-ui/stickerdock-admin/blob/main/docs/NEXT.md)
+- [Database](https://github.com/dvajjala-ui/stickerdock-database/blob/main/docs/NEXT.md)
+- [Intake backend](https://github.com/dvajjala-ui/stickerdock-backend/blob/main/docs/NEXT.md)
+- [Sticker factory](https://github.com/dvajjala-ui/stickerdock-factory/blob/main/docs/NEXT.md)
+- [Collector](https://github.com/dvajjala-ui/handNavigation/blob/stickerdock-docs/docs/NEXT.md)
+
+## Numbered requests
+
 | No. | Asked for | State |
 |---|---|---|
-| 0 | Runs by itself, admin closed, keys safe | Done. Open: one key per service, nobody fetches the factory's orders ([status/database.md](https://github.com/dvajjala-ui/stickerdock-database/blob/main/docs/status/database.md), [status/collector.md](https://github.com/dvajjala-ui/handNavigation/blob/main/docs/status/collector.md)) |
+| 0 | Runs by itself, admin closed, keys safe | Done. Open: one key per service, nobody fetches the factory's orders ([status/database.md](https://github.com/dvajjala-ui/stickerdock-database/blob/main/docs/status/database.md), [status/collector.md](https://github.com/dvajjala-ui/handNavigation/blob/stickerdock-docs/docs/status/collector.md)) |
 | 1 | Packs by theme, public when 12 to 15 fit together | Done. Weekly release of smaller packs is off (owner) |
 | 2 | 18+ topics are collected | Done |
 | 3 | No review rounds; three reports hide an item | Done. A photo of a stranger's child is kept back, also when it is a funny reaction picture (owner: keep it so?) |
@@ -24,13 +36,13 @@ The full text with the owner's own words and every step, up to 25 Dec 2026: `git
 | 14 | Second WhatsApp without a computer | Built, never run on a phone, paused (owner) |
 | 15 | Home: stickers first, cards can be closed | Done |
 | 16 | Accounts without a name; uploads | Done and live. Open: CAPTCHA, signing in with an email code |
-| 17 | Sticker.ly as a private reference | Researched ([research/stickerly-reference-pull.md](research/stickerly-reference-pull.md)). Needs the phone and the owner |
+| 17 | Sticker.ly as a private reference | Researched ([research/stickerly-reference-pull.md](https://github.com/dvajjala-ui/stickerdock-app/blob/main/docs/research/stickerly-reference-pull.md)). Needs the phone and the owner |
 | 18 | Usage summary, rankings, film and song details, trend stickers | Rankings, twins, film details built. Open: monthly and yearly summary, songs, trend stickers (off) |
 | 19 | The owner's prompts of 9 Dec, word for word | In the full text, see above |
 | 20 | Stickers, not memes | The check is on. Open: cut-outs by default, the judge's key, 20 good and 20 bad grades ([status/factory.md](https://github.com/dvajjala-ui/stickerdock-factory/blob/main/docs/status/factory.md)) |
 | 21 | Owners never upload | Replaced on 23 Dec: the owner uploads packs in the admin (AGENTS.md) |
 | 22 | GPT does more of the making | Partly. List at the end of [GPT_EDITOR.md](https://github.com/dvajjala-ui/stickerdock-factory/blob/main/docs/GPT_EDITOR.md) |
-| 23 | An old laptop as a second server | Researched, nothing done ([research/home-server-old-laptop.md](research/home-server-old-laptop.md)) |
+| 23 | An old laptop as a second server | Researched, nothing done ([research/home-server-old-laptop.md](https://github.com/dvajjala-ui/handNavigation/blob/stickerdock-docs/docs/research/home-server-old-laptop.md)) |
 | 24 | Free AI services: Gemini, Cloudflare, NVIDIA | Gemini and Cloudflare live. AI drawing is built, off. NVIDIA for tests only |
 | 25 | Like stickers, liked ones on the profile | Done, also counts and several phones |
 | 26 | A profile page in place of the WhatsApp tab | Done |

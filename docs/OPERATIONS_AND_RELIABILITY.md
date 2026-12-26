@@ -5,7 +5,7 @@ Nothing sends a message yet when a part stops. Discover then simply stops changi
 | Part | Is it running? | If not |
 |---|---|---|
 | Factory | [Its runs on GitHub](https://github.com/dvajjala-ui/stickerlyv2/actions/workflows/worker.yml), or Overview in the admin: a run every day | `WORKER_SCHEDULE` must be `on`. GitHub starts it only 1 to 4 times a day, so 12 quiet hours are normal. Open the red run and read its last lines |
-| Collector | Newest picture in Sources in the admin: not older than 36 hours | Oracle console, Compute, Instances: is the server running? Oracle stops a free server that sits idle for 7 days; press Start. Still nothing: Pinterest wants somebody to sign in again ([ORACLE_VM.md](https://github.com/dvajjala-ui/handNavigation/blob/main/docs/ORACLE_VM.md)) |
+| Collector | Newest picture in Sources in the admin: not older than 36 hours | Oracle console, Compute, Instances: is the server running? Oracle stops a free server that sits idle for 7 days; press Start. Still nothing: Pinterest wants somebody to sign in again ([ORACLE_VM.md](https://github.com/dvajjala-ui/handNavigation/blob/stickerdock-docs/docs/ORACLE_VM.md)) |
 | GPT editor | Trends from today in the admin | The ChatGPT plan's limit is used up (it tries again by itself), or the login ran out: sign in on the server ([GPT_EDITOR.md](https://github.com/dvajjala-ui/stickerdock-factory/blob/main/docs/GPT_EDITOR.md)) |
 | New stickers in Discover | Newest sticker not older than two days | Pictures waiting for the free AI limits are normal. Nothing at all: look at the factory |
 | Sign-in emails | A code arrives in a minute | The owner's Gmail allows about 100 a day ([GMAIL_SENDER.md](https://github.com/dvajjala-ui/stickerdock-database/blob/main/docs/GMAIL_SENDER.md)) |

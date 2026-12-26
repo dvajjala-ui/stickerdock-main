@@ -2,6 +2,11 @@
 
 What changed, how it was checked, what is next. Entries stay about two weeks; older ones, back to 5 Nov 2026: `git show db2e7af:docs/WORKLOG.md`.
 
+## 2026-12-26: give each service its own next-work list
+
+- Each service has a short checklist linked from the main TODO index. The app owns the mobile design transcript library and Sticker.ly import research.
+- The collector's plan, VPS runbook and status live in the HandNavigate documentation branch. Railway reads the main branch, so the docs publication leaves its deployment source alone.
+
 ## 2026-12-26: website and admin moved to their service repos
 
 - The split storefront is live on Vercel. Its production catalogue loaded in the browser.
