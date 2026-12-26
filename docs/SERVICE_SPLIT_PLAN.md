@@ -25,8 +25,7 @@ All are at `https://github.com/dvajjala-ui/<name>`, and side by side on the PC i
 
 The factory stays one service: its steps and the GPT editor share the same safety code, and two copies of a safety rule would drift apart.
 
-**What each repository knows:** its rules (`AGENTS.md`), how it is built (`STRUCTURE.md`), its own documents, its contracts and the shared content rules. Nothing in it
-describes the inside of another service.
+Open the individual repository for a one-service GitHub task. Its `README.md` and `AGENTS.md` lead to its setup, tests and interface contracts. For a task spanning services, open `stickerdock-main` and start with the full [architecture](ARCHITECTURE.md). The main workspace coordinates the clones. Supabase is the shared runtime, and the database repo owns its schema and shared contracts.
 
 ## Crossing a border
 `contracts/` holds everything that crosses one, with sample data, and each side tests against it. A change goes in this order: the contract, then its owner (database or
@@ -62,6 +61,12 @@ Order: database, backend, app, website, admin, factory last. Which keys and sett
 | `stickerdock-factory` | `WORKER_SCHEDULE` off in the old repository **first**, then on here. Otherwise both make stickers |
 
 Without the signing key, the new app repository signs its preview builds with another test key, and people with the preview app have to install it again once.
+
+## Test and production environments
+
+Start with local tests and fixture data in each service repository. When a change needs a shared staging environment, use a separate Supabase project, seeded test data and staging credentials. Keep staging URLs and deployment jobs separate from production. The main workspace can coordinate tests across repositories in either environment.
+
+During the move, `stickerlyv2` remains the production source for services that have yet to switch. Move production ownership one service at a time using the order above. Before retiring the old repository, confirm each production entry point, the old shared links and the way to roll back. Give each service only the production credentials it needs.
 
 ## Public or private
 - The owner wants all repositories public for now (25 Dec). Then building is free without a limit, Mac builds included, and so are GitHub's web pages.

@@ -2,6 +2,12 @@
 
 What changed, how it was checked, what is next. Entries stay about two weeks; older ones, back to 5 Nov 2026: `git show db2e7af:docs/WORKLOG.md`.
 
+## 2026-12-26: one workspace for work across services
+
+- The main workspace starts with the full architecture. Each service's generated guide starts with its own setup, tests and contracts. Its guide points to the main workspace when another service needs a change.
+- `node tools/all.mjs pull` now updates the main checkout as well as the service checkouts. A test with temporary Git repos checks that an architecture change reaches the main checkout even when a service branch has diverged.
+- Created `stickerdock-main` on GitHub. The six service repositories kept their existing GitHub access settings. The production deployment still uses `stickerlyv2`.
+
 ## 2026-12-25: Telegram links gone, documents per service, a key plan, a main repository
 
 - Owner: drop the Telegram feature; keep all repositories public for now; plan which key is stored where; documents separate per repository; a main repository
