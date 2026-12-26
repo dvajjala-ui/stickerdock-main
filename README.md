@@ -6,6 +6,8 @@ Open a service repository on its own for work on that service. Each has its own 
 
 [Full architecture](docs/ARCHITECTURE.md) · [Product](docs/PRODUCT.md) · [Cross-service working rules](AGENTS.md)
 
+**Newest app:** [Android](https://github.com/dvajjala-ui/stickerdock-app/releases/download/latest/StickerDock-android.apk) · [all files and what changed](https://github.com/dvajjala-ui/stickerdock-app/releases/tag/latest) · [Website](https://stickerdock-site.vercel.app)
+
 | Folder | What it is |
 |---|---|
 | [`stickerdock-app`](https://github.com/dvajjala-ui/stickerdock-app) | The app for Android and iPhone |

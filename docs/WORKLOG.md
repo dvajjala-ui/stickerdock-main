@@ -8,7 +8,8 @@ What changed, how it was checked, what is next. Entries stay about two weeks; ol
   owner's yes. The first try at the second one was refused: the live server wants pg_trgm loaded before its setting. The file loads it now. 91 tests
   passed, `discover_smoke.py` passes, and the app, both websites and an admin's read rights were checked after it.
 - `LIVE` is on in `stickerdock-app`. Its first [release](https://github.com/dvajjala-ui/stickerdock-app/releases/tag/latest) is Android version code 433, a preview
-  build without the signing key. The repository is private, so the website still links to the download in `stickerlyv2`. That exact file has not been on a phone;
+  build without the signing key. The owner had the repository made public the same day, after its whole history was checked for keys, and the website now links to
+  its download. That exact file has not been on a phone;
   a build of the same commit has: Discover and shared pack links open.
 - The collector's guest test on GitHub stopped at Pinterest's sign-in (`ACCESS_REQUIRED`, 0 of 20). It says nothing about the server, whose run of 26 Dec,
   03:30 UTC, timed out while the next one saved 20.

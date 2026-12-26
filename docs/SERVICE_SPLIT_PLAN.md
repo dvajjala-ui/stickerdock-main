@@ -3,7 +3,7 @@
 The owner wants each part of StickerDock in a repository of its own, so that work on one does not need the rest, and one main repository for work on
 all of them at once.
 
-**State, 26 Dec 2026:** Vercel builds the storefront from `stickerdock-site` and the admin from `stickerdock-admin`. The scheduled factory runs from `stickerdock-factory`. `stickerdock-app` publishes its own preview releases since 27 Dec, but it is private, so the website's download still comes from `stickerlyv2`, and its old GitHub Pages URLs still answer.
+**State, 26 Dec 2026:** Vercel builds the storefront from `stickerdock-site` and the admin from `stickerdock-admin`. The scheduled factory runs from `stickerdock-factory`. `stickerdock-app` is public and publishes the app since 27 Dec, and the website's download comes from there. In `stickerlyv2`, its old GitHub Pages URLs still answer.
 
 Keep both sets of repositories available during the move. Use one source repo for changes to each service. Work on the website, admin and factory in their split repos, and keep the remaining services in `stickerlyv2` until they switch. Use [the tool](#the-tool) with `--only` for a service that still follows `stickerlyv2`. The collector has always been in `handNavigation`.
 
