@@ -10,6 +10,7 @@ What to do next, and what waits for the owner: [WORK_QUEUE.md](WORK_QUEUE.md). O
 ## Deployment changes on 26 Dec 2026
 
 - The split website and admin now have live Vercel builds. The existing GitHub Pages addresses still respond. See the service status pages above for the checks.
+- The split factory passed its [first live run](https://github.com/dvajjala-ui/stickerdock-factory/actions/runs/51987572537) and took over the schedule. The old schedule is off.
 
 ## Live snapshot on 25 Dec 2026
 | Part | State |

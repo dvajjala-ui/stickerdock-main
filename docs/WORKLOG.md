@@ -2,6 +2,12 @@
 
 What changed, how it was checked, what is next. Entries stay about two weeks; older ones, back to 5 Nov 2026: `git show db2e7af:docs/WORKLOG.md`.
 
+## 2026-12-26: factory schedule moved to the service repo
+
+- The split repo verified Gemini image metadata and embeddings with generated inputs. A [live split run](https://github.com/dvajjala-ui/stickerdock-factory/actions/runs/51987572537) passed all recorded stages and published three stickers.
+- Turned the old schedule off, verified that its runs had finished, and turned the split schedule on after the live check. The existing Gemini integration works. Cloudflare's optional fallback key is still only in the old repo.
+- Repaired the Gmail setup tool's import after the split. The four Python database helper tests passed. Production sign-in settings were untouched.
+
 ## 2026-12-26: give each service its own next-work list
 
 - Each service has a short checklist linked from the main TODO index. The app owns the mobile design transcript library and Sticker.ly import research.

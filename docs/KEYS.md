@@ -34,7 +34,7 @@ Not made yet: an Apple Developer certificate, a Google Play upload key. Pinteres
 The main repository holds no key. A repository publishes through GitHub once `LIVE` is `on`, and the factory runs by itself once `WORKER_SCHEDULE` is `on`.
 "PC" is the repository's own `.env`, which Git ignores.
 
-On 26 Dec the split app and admin got the production Supabase public build variables. The split factory has the production project URL, Groq and Gemini secrets, and its own named Supabase key in GitHub Actions. The named key can be revoked on its own and has the server role's existing database access. The old factory remains scheduled until Gemini is verified from the split factory.
+On 26 Dec the split app and admin got the production Supabase public build variables. The split factory uses the production project URL, Groq and Gemini secrets, and its own named Supabase key in GitHub Actions. Gemini metadata and embeddings passed checks from the split repo before it took over the schedule. Cloudflare's optional fallback credentials remain in the old repo. The named Supabase key can be revoked on its own and has the server role's existing database access.
 
 | Repository | GitHub secrets | GitHub variables | PC | Elsewhere |
 |---|---|---|---|---|
