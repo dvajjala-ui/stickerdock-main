@@ -2,6 +2,19 @@
 
 What changed, how it was checked, what is next. Entries stay about two weeks; older ones, back to 5 Nov 2026: `git show db2e7af:docs/WORKLOG.md`.
 
+## 2026-12-27: two database changes live, first app release from its own repo
+
+- Applied `20261225000002` (the public key reads only the catalogue) and `20261225000003` (search in Hindi letters) from `stickerdock-database`, with the
+  owner's yes. The first try at the second one was refused: the live server wants pg_trgm loaded before its setting. The file loads it now. 91 tests
+  passed, `discover_smoke.py` passes, and the app, both websites and an admin's read rights were checked after it.
+- `LIVE` is on in `stickerdock-app`. Its first [release](https://github.com/dvajjala-ui/stickerdock-app/releases/tag/latest) is Android version code 433, a preview
+  build without the signing key. The repository is private, so the website still links to the download in `stickerlyv2`. That exact file has not been on a phone;
+  a build of the same commit has: Discover and shared pack links open.
+- The collector's guest test on GitHub stopped at Pinterest's sign-in (`ACCESS_REQUIRED`, 0 of 20). It says nothing about the server, whose run of 26 Dec,
+  03:30 UTC, timed out while the next one saved 20.
+- Seen once each and passing when repeated: `site/smoke.py` ("a report that failed does not say so") and `test_apt_install.py::test_a_normal_day`. Both wait too
+  briefly for a slow computer.
+
 ## 2026-12-26: factory schedule moved to the service repo
 
 - The split repo verified Gemini image metadata and embeddings with generated inputs. A [live split run](https://github.com/dvajjala-ui/stickerdock-factory/actions/runs/51987572537) passed all recorded stages and published three stickers.
