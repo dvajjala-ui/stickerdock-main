@@ -3,11 +3,9 @@
 The owner wants each part of StickerDock in a repository of its own, so that work on one does not need the rest, and one main repository for work on
 all of them at once.
 
-**State, 25 Dec 2026:** all repositories exist and pass their tests alone. **`stickerlyv2` is still the live one.** The new ones publish nothing until their
-variable `LIVE` is `on` (the factory: `WORKER_SCHEDULE`).
+**State, 26 Dec 2026:** Vercel builds the storefront from `stickerdock-site` and the admin from `stickerdock-admin`. The old GitHub Pages URLs still answer. App downloads and the scheduled factory still come from `stickerlyv2`.
 
-**Until a service has switched over, change it in `stickerlyv2` only,** then bring the new repositories up to date with [the tool](#the-tool). Two places to edit the
-same code would drift apart. The collector is different: its code was always in `handNavigation`, so its documents are there too.
+Keep both sets of repositories available during the move. Use one source repo for changes to each service. Work on the website and admin in their split repos, and keep the remaining services in `stickerlyv2` until they switch. Use [the tool](#the-tool) with `--only` for a service that still follows `stickerlyv2`. The collector has always been in `handNavigation`.
 
 ## The repositories
 All are at `https://github.com/dvajjala-ui/<name>`, and side by side on the PC in `D:\5. GitUploaded\stickerdock\`.
@@ -56,8 +54,8 @@ Order: database, backend, app, website, admin, factory last. Which keys and sett
 | `stickerdock-database` | Apply database changes from here only |
 | `stickerdock-backend` | Put functions live from here only |
 | `stickerdock-app` | Raise `app/version-base.txt` to the old repository's number of commits, because a phone refuses a lower version. Then `LIVE` on. Releases from the old one stop. `APK_URL` in the website changes |
-| `stickerdock-site` | `LIVE` on. The old page stays and sends people on, because shared links point to it |
-| `stickerdock-admin` | `LIVE` on. Its new address goes into Supabase's sign-in settings |
+| `stickerdock-site` | Vercel builds from `main`. Keep the old GitHub Pages site available for shared links |
+| `stickerdock-admin` | Vercel builds from `main` at the existing admin address. Verify an owner sign-in after the move |
 | `stickerdock-factory` | `WORKER_SCHEDULE` off in the old repository **first**, then on here. Otherwise both make stickers |
 
 Without the signing key, the new app repository signs its preview builds with another test key, and people with the preview app have to install it again once.

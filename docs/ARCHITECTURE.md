@@ -26,7 +26,7 @@ flowchart LR
 | [Database](https://github.com/dvajjala-ui/stickerdock-database/blob/main/docs/LIVE_DATA.md) | Supabase | | Holds rows and files, and decides who may do what |
 | [`intake`](https://github.com/dvajjala-ui/stickerdock-backend/blob/main/backend/supabase/functions/intake/README.md) | Nowhere yet: built, not live | A token of its own | Is to take in the collector's pictures, so that the collector needs no server key |
 | [App](https://github.com/dvajjala-ui/stickerdock-app/blob/main/app/ARCHITECTURE.md) | The phone | Public key | The person's own library, Discover, sending |
-| [Website](https://github.com/dvajjala-ui/stickerdock-site/blob/main/docs/status/site.md), [admin](https://github.com/dvajjala-ui/stickerdock-admin/blob/main/admin/README.md) | GitHub Pages | Public key; the admin works as a signed-in admin | Shows the catalogue; the owner's controls |
+| [Website](https://github.com/dvajjala-ui/stickerdock-site/blob/main/docs/status/site.md), [admin](https://github.com/dvajjala-ui/stickerdock-admin/blob/main/admin/README.md) | Vercel from their service repos. The older GitHub Pages URLs still serve | Public key and the admin's sign-in | Shows the catalogue and the owner's controls |
 
 ## From the web to a WhatsApp chat
 1. **Collect.** Twice a day the collector saves 20 pictures of one Pinterest topic: a row in `collected_images`, the

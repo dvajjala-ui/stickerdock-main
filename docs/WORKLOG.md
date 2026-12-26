@@ -2,6 +2,13 @@
 
 What changed, how it was checked, what is next. Entries stay about two weeks; older ones, back to 5 Nov 2026: `git show db2e7af:docs/WORKLOG.md`.
 
+## 2026-12-26: website and admin moved to their service repos
+
+- The split storefront is live on Vercel. Its production catalogue loaded in the browser.
+- The Vercel admin now builds from `stickerdock-admin` at its existing address. Vercel blocked the first cutover build on commit-author permissions. The GitHub owner's repository commit built, and the login screen loaded. An owner login is still to be checked.
+- The old GitHub Pages addresses still answer. Both repositories can stay available. Write new website and admin changes in their own repositories. Move the remaining services when their credentials and checks are ready.
+- The split app's [Android tests and debug APK build](https://github.com/dvajjala-ui/stickerdock-app/actions/runs/51974801726) passed. The public download still comes from `stickerlyv2` while signing is open.
+
 ## 2026-12-26: prepare the split repositories for production
 
 - Owner chose one production Supabase project. Local tests use fixtures.
