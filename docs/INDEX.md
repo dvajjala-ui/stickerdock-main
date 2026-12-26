@@ -33,6 +33,9 @@ New here? Read [PRODUCT.md](PRODUCT.md), [ARCHITECTURE.md](ARCHITECTURE.md) and 
 | Collector and server | [ORACLE_VM.md](https://github.com/dvajjala-ui/handNavigation/blob/main/docs/ORACLE_VM.md) · [HANDNAVIGATE_PLAN.md](https://github.com/dvajjala-ui/handNavigation/blob/main/docs/HANDNAVIGATE_PLAN.md) |
 | No service of its own | research: [audience](research/audience-genz-genalpha-india.md), [home server](research/home-server-old-laptop.md), [Sticker.ly library](research/stickerly-library-import.md), [Sticker.ly reference](research/stickerly-reference-pull.md), [app breakdowns](https://github.com/dvajjala-ui/stickerlyv2/blob/main/docs/research/app-breakdowns) |
 
+## Proposal
+- [FRESH_START_PLAN.md](https://github.com/dvajjala-ui/stickerdock-factory/blob/main/docs/FRESH_START_PLAN.md): start from zero with 10,000 real stickers as the teacher (25 Dec). Nothing is built yet.
+
 ## Keeping this short
 - A plan that is built is deleted in the same change. Its rules move to a rules page, what is still open to `status/`. Git keeps the text.
 - One fact stands in one place. Correct it there; don't add a second line below it.

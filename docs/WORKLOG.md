@@ -9,9 +9,37 @@ What changed, how it was checked, what is next. Entries stay about two weeks; ol
 - **Telegram:** importing a pack by its link is gone from the app, the backend and the database files. It was never live. Telegram's sticker files still come in as a ZIP.
 - **Documents:** 26 finished plans, reviews and old logs are gone. Their rules are in DESIGN_RULES.md and STICKER_RULES.md, what is open is in `status/`, one page per service,
   and facts about the live database are in LIVE_DATA.md. Everything old is readable with `git show db2e7af:docs/<file>`.
-- **Keys:** KEYS.md says which key exists, where it is kept, what is missing and what moves when a service switches over.
-- **Main repository:** `stickerdock-main`, made on the PC, not on GitHub yet.
-- Checked: 397 shared and 57 Android tests, the iPhone code compiles, 91 database and 23 backend tests, the factory's tests.
+- **Every kept document was read against the code.** Nine helpers corrected the pages and checked each other; what was wrong is fixed and the open points they
+  found are on the `status/` pages. Among them: a takedown leaves the picture in the public store, so its old address still opens it (status/database.md);
+  the sticker judge, once its key is set, would send people's uploads to Gemini (status/factory.md).
+- **Keys:** KEYS.md says which key exists, where it is kept, what is missing and what moves when a service switches over. No key, address or user name is in any document.
+- **Main repository:** `stickerdock-main`, made on the PC (`D:\5. GitUploaded\stickerdock`), not on GitHub yet. `node tools/all.mjs` fetches, shows the state of and
+  brings all repositories up to date, and copies shared contracts. `tools/split/split.py` now also makes the main repository and keeps the others up to date (`--update`).
+- **Before any repository goes public:** every version of every file in the six new ones was looked through for keys and private data; only the known test tokens and the
+  server address that is already public were found.
+- Checked: 397 shared and 57 Android tests, the iPhone code compiles, 91 database and 23 backend tests; the split tool's and `all.mjs`'s own tests; the factory's tests.
+
+## 2026-12-25 (18:45): pictures that will be refused no longer use up the day's readings
+
+- Every waiting picture has a stored reading (24 Dec). By it, create would refuse 188 of 995 after a second, paid reading: 112 real animals
+  (switched off by the owner on 3 Dec) and 76 that break a safety rule. They now go to the end of the queue once, as copies do
+  (`copies.known_refusal`, `prescreen.refused_as`, `refusals_put_last` in the run's summary). Nothing is refused by this.
+- `prescreen.score_before` keeps the old place, so the animals can come back if the owner allows them again.
+- A run takes six pictures at a time. The places of those that go last are now filled with the next ones, so a run still reads its share.
+- Tried through the live client, reads only: of the first 68 pictures, 12 copies and 10 known refusals go last and 46 are read.
+- Unproven: a live run with it.
+
+## 2026-12-25 (16:00): a clip that never moves is treated as the still picture it is
+
+- Telegram files can be WebM videos of one frame (33 ms). The reader samples a few frames a second and found none, so four uploads failed with
+  "no_frames"; 24 more files this short were waiting. `clip.video_frames` now takes the first frame when a video is shorter than one tick.
+- With "Scan collected images" off, a clip that does not move is let through, but reading it then refused it as a clip ("too short", "no
+  visible motion"). It now goes on as a still and becomes a still sticker; 15 such files were waiting. With the switch on it is refused, as before.
+- Tested from upload to finished sticker with a real one-frame WebM, a frozen WebM and a frozen GIF (`tests/test_still_clips.py`).
+- The four failed files stay failed: by their earlier reading two show a real child and one is a medical photo (docs/WORK_QUEUE.md item 24).
+- Live runs seen since the last entry: 08:55 to 09:31 UTC, five, all green. Eight cat stickers from the uploaded packs went live and look right.
+  `copies_put_last` worked (1). Groq's day count rose about 22,000 tokens more than our calls explain (five pictures' worth); before
+  today the two agreed within 3,500. Nothing in our code explains it. Watch whether it happens again.
 
 ## 2026-12-25 (14:15): a stuck package download no longer loses a GitHub run
 
