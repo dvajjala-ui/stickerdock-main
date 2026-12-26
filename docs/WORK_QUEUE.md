@@ -43,7 +43,7 @@ Numbers stay the same; finished ones are gone.
 20. "Scan collected images" in the admin (Settings, Collection filters) is off since 20 Dec, so copies, tiny or blank pictures and clips
     that do not move are no longer refused. 45 exact copies came in that way, and some pictures are live twice. Copies are now read last, but
     they still become stickers in the end. Switch it back on? Takedowns and the safety rules work either way.
-21. **Decide when to make the other five service repositories public.** They still require GitHub access; `stickerdock-app` is public since 27 Dec. The main workspace is on GitHub.
+21. **Decide when to make the other four service repositories public.** They still require GitHub access; `stickerdock-app` and `stickerdock-site` are public since 27 Dec. The main workspace is on GitHub.
 22. The five points under "Fix now" in [KEYS.md](KEYS.md).
 23. The mobile video transcript library is owned by `stickerdock-app`. The legacy checkout and raw research notes still hold the original material.
 24. Four uploaded files failed only because they hold a single frame (fixed 25 Dec): `6b1f4880` (a cartoon man) could go back in the queue;
