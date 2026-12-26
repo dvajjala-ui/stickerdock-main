@@ -62,9 +62,9 @@ Order: database, backend, app, website, admin, factory last. Which keys and sett
 
 Without the signing key, the new app repository signs its preview builds with another test key, and people with the preview app have to install it again once.
 
-## Test and production environments
+## One production environment
 
-Start with local tests and fixture data in each service repository. When a change needs a shared staging environment, use a separate Supabase project, seeded test data and staging credentials. Keep staging URLs and deployment jobs separate from production. The main workspace can coordinate tests across repositories in either environment.
+The owner chose one production Supabase project and no shared staging deployment on 26 Dec. Use local tests and fixture data in each service repository. The main workspace holds the architecture and coordinates cross-service work. Keep production credentials in the service and host that use them.
 
 During the move, `stickerlyv2` remains the production source for services that have yet to switch. Move production ownership one service at a time using the order above. Before retiring the old repository, confirm each production entry point, the old shared links and the way to roll back. Give each service only the production credentials it needs.
 

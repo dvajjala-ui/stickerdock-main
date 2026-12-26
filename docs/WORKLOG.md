@@ -2,6 +2,13 @@
 
 What changed, how it was checked, what is next. Entries stay about two weeks; older ones, back to 5 Nov 2026: `git show db2e7af:docs/WORKLOG.md`.
 
+## 2026-12-26: prepare the split repositories for production
+
+- Owner chose one production Supabase project. Local tests use fixtures.
+- Confirmed the split app and admin have public build variables for the production project. The split database checkout read and matched all 34 applied migration checksums, with two pending changes. The split backend's 23 intake tests passed.
+- The split factory read the production queue in a [read-only GitHub run](https://github.com/dvajjala-ui/stickerdock-factory/actions/runs/51971348577). The test key was revoked and its replacement waits for GitHub identity verification. The old factory stays scheduled while the split repo lacks the Gemini credential. The production AI ledger confirmed successful Gemini calls for live work.
+- Started importing the split storefront into the existing Vercel account. Vercel asked for an authenticator code before deployment. The original storefront and admin still serve production.
+
 ## 2026-12-26: one workspace for work across services
 
 - The main workspace starts with the full architecture. Each service's generated guide starts with its own setup, tests and contracts. Its guide points to the main workspace when another service needs a change.
