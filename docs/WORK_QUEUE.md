@@ -48,3 +48,7 @@ Numbers stay the same; finished ones are gone.
 23. The mobile video transcript library is owned by `stickerdock-app`. The legacy checkout and raw research notes still hold the original material.
 24. Four uploaded files failed only because they hold a single frame (fixed 25 Dec): `6b1f4880` (a cartoon man) could go back in the queue;
     `a592fce3` and `32e2f843` show a real small child and `269cbba4` is a disturbing medical photo. Put only the first one back?
+25. **Redesign (tasks 29 to 35, 40, 43 in [TODO.md](TODO.md)):** open the Figma files for us, and send the reference pictures for the opening screen.
+26. **Reports (task 48):** may one person's reports take down more than 5 items a day by themselves? Should reports for "sexual" or "minor" hide at once? Advice: no, and yes.
+27. **Storage (task 44):** yes or no to paid storage. 1 crore stickers in today's mix need about 1.5 TB, about 22 dollars a month at Cloudflare R2.
+28. **More stickers a day (task 52):** stay with the free reading model (about 46 pictures a day) or pay for more?
